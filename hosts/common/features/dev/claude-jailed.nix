@@ -136,20 +136,30 @@
     name = "claude";
     runtimeInputs = [pkgs.bubblewrap pkgs.git pkgs.coreutils pkgs.socat];
     text = ''
-      project="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-
-      case "$project" in
-        "$HOME"|/|/home|/nix|/nix/*|/etc|/etc/*)
-          echo "claude-jail: refusing to expose '$project'; cd into a project dir" >&2
-          exit 1 ;;
-      esac
+      # inside a git repo: expose the repo; anywhere else: expose nothing, start in ~/.claude
+      project=""
+      workdir="$HOME/.claude"
+      if root="$(git rev-parse --show-toplevel 2>/dev/null)"; then
+        case "$root" in
+          "$HOME"|/|/home|/nix|/nix/*|/etc|/etc/*) ;;
+          *) project="$root"; workdir="$PWD" ;;
+        esac
+      fi
 
       mkdir -p "$HOME/.claude/mnt" "$HOME/.cache/nix"
 
-      # make sure the read-only targets exist; --ro-bind-try silently skips missing
-      # paths, which would let the jail create e.g. .git/hooks itself
-      if [ -d "$project/.git" ]; then
-        mkdir -p "$project/.git/hooks"
+      project_args=()
+      if [ -n "$project" ]; then
+        # make sure the read-only targets exist; --ro-bind-try silently skips missing
+        # paths, which would let the jail create e.g. .git/hooks itself
+        if [ -d "$project/.git" ]; then
+          mkdir -p "$project/.git/hooks"
+        fi
+        project_args=(
+          --bind "$project" "$project"
+          --ro-bind-try "$project/.git/hooks" "$project/.git/hooks"
+          --ro-bind-try "$project/.git/config" "$project/.git/config"
+        )
       fi
 
       # image-only clipboard bridge for this session
@@ -183,14 +193,12 @@
         --bind "$HOME/.cache/nix" "$HOME/.cache/nix" \
         --ro-bind-try "$HOME/.gitconfig" "$HOME/.gitconfig" \
         --ro-bind-try "$HOME/.config/git" "$HOME/.config/git" \
-        --bind "$project" "$project" \
-        --ro-bind-try "$project/.git/hooks" "$project/.git/hooks" \
-        --ro-bind-try "$project/.git/config" "$project/.git/config" \
+        "''${project_args[@]}" \
         --setenv CLAUDE_CONFIG_DIR "$HOME/.claude" \
         --setenv NIX_REMOTE daemon \
         --ro-bind-try "$sock" /run/claude-clip.sock \
         --setenv PATH "${claudeWlPasteShim}/bin:$PATH" \
-        --chdir "$PWD" \
+        --chdir "$workdir" \
         ${landlockScopeAbstract}/bin/landlock-scope-abstract \
         ${claudePkgs.claude-code}/bin/claude "$@"
     '';
