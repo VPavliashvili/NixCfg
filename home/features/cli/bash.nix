@@ -36,14 +36,16 @@ in {
     enable = true;
     enableBashIntegration = true;
     defaultCommand = "fd --type f";
-    fileWidgetOptions = [
+    fileWidget.options = [
       "--preview 'bat --color=always --style=numbers --line-range=:500 {}'"
     ];
 
-    changeDirWidgetCommand = "fd --type d";
-    changeDirWidgetOptions = [
-      "--preview 'tree -C {} | head -200'"
-    ];
+    changeDirWidget = {
+      command = "fd --type d";
+      options = [
+        "--preview 'tree -C {} | head -200'"
+      ];
+    };
   };
 
   config.programs.bash = lib.mkIf cfg.enable {

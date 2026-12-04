@@ -9,7 +9,7 @@
 }: let
   cfg = config.features.dev.claude-jailed;
 
-  claudePkgs = import inputs.nixpkgs-claude {
+  claudePkgs = import inputs.nixpkgs {
     system = pkgs.stdenv.hostPlatform.system;
     config.allowUnfreePredicate = p: lib.getName p == "claude-code";
   };

@@ -1,19 +1,11 @@
 {
   lib,
   pkgs,
-  inputs,
+  # inputs,
   ...
 }: let
   mediaLocation = "/mnt/nas/immich";
-  # separate nixpkgs input so Immich updates independently of everything else
-  immichPkgs = inputs.nixpkgs-immich.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in {
-  # use the Immich module from the same nixpkgs as the package
-  imports = [
-    "${inputs.nixpkgs-immich}/nixos/modules/services/web-apps/immich.nix"
-  ];
-  disabledModules = ["services/web-apps/immich.nix"];
-
   # pinned to match /nas/immich ownership on moria
   users.groups.immich.gid = 2283;
   users.users.immich = {
@@ -35,7 +27,7 @@ in {
 
   services.immich = {
     enable = true;
-    package = immichPkgs.immich;
+    # package = immichPkgs.immich;
     inherit mediaLocation;
     host = "0.0.0.0";
     port = 2283;

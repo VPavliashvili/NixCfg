@@ -40,10 +40,12 @@ in {
       "module_blacklist=xe"
       "iommu=pt"
       "split_lock_detect=off"
+      "i915.xelp_enable_ccs=1"
     ];
 
-    # this module requires linux 6.19 or later
-    # so setting it to latest if ltc is below 6.19
+    # after 26.11 this is no longer needed
+    # since dkms package themselves added 6.18 lts support
+    # but i would like to stick with the newer kernel
     boot.kernelPackages =
       lib.mkIf (
         lib.versionOlder pkgs.linuxPackages.kernel.version "6.19"

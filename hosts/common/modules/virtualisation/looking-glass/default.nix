@@ -19,10 +19,10 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    # kvmfr stuff
-    boot.extraModulePackages = optionals cfg.kvmfr.enable (with config.boot.kernelPackages; [
-      (pkgs.callPackage ./kvmfr-git-package.nix { inherit kernel;})
-    ]);
+    # kvmfr stuff(its built from official nixpkgs.looking-glass-client source, as of 26.11)
+    # also keeping kvmfr-git-package.nix for now
+    boot.extraModulePackages = optionals cfg.kvmfr.enable [config.boot.kernelPackages.kvmfr];
+
     boot.initrd.kernelModules = optionals cfg.kvmfr.enable ([ "kvmfr" ]);
     boot.kernelParams = optionals cfg.kvmfr.enable ([
       "kvmfr.static_size_mb=${toString cfg.kvmfr.size}"

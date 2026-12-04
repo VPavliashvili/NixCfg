@@ -11,14 +11,11 @@
   '';
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    agenix = {
-      url = "github:ryantm/agenix";
-      inputs.darwin.follows = "";
-    };
+    agenix.url = "github:ryantm/agenix";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zjstatus.url = "github:dj95/zjstatus";
@@ -31,17 +28,6 @@
       url = "github:VPavliashvili/midscroll-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    mango = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # those three are temporary until i upgrade my whole system
-    # by these new inputs i avoid necessity of nix flake update
-    # which might break some packages and cost me some time
-    nixpkgs-immich.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-lidarr.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-claude.url = "github:nixos/nixpkgs/nixos-unstable";
   };
 
   outputs = {
@@ -93,7 +79,6 @@
           inputs.agenix.nixosModules.default
           inputs.i915-sriov-dkms.nixosModules.default
           inputs.midscroll.nixosModules.default
-          inputs.mango.nixosModules.mango
 
           home-manager.nixosModules.home-manager
           {
@@ -119,7 +104,6 @@
           inputs.agenix.nixosModules.default
           inputs.i915-sriov-dkms.nixosModules.default
           inputs.midscroll.nixosModules.default
-          inputs.mango.nixosModules.mango
 
           home-manager.nixosModules.home-manager
           {

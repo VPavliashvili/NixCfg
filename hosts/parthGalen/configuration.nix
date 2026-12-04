@@ -90,7 +90,7 @@
   environment.pathsToLink = [ "/share/bash-completion" ];
 
   nixpkgs.config.permittedInsecurePackages = [
-    "ventoy-1.1.12"
+    "ventoy-1.1.18"
   ];
 
   environment.systemPackages = [
@@ -131,7 +131,7 @@
     pkgs.android-tools
     pkgs.krita
 
-    pkgs.jmtpfs
+    pkgs.android-file-transfer
   ];
 
   services.gvfs.enable = true;

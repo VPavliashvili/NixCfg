@@ -57,7 +57,7 @@
   };
 
   nixpkgs.config.permittedInsecurePackages = [
-    "ventoy-1.1.12"
+    "ventoy-1.1.18"
   ];
 
   environment.systemPackages = with pkgs; [
@@ -106,7 +106,7 @@
 
     usbutils
     glib
-    jmtpfs
+    android-file-transfer
     tree
     virt-viewer
 

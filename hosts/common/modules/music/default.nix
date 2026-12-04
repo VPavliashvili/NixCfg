@@ -9,10 +9,6 @@
   musicLocation = "/mnt/nas/music";
   libraryLocation = "${musicLocation}/library";
   downloadsLocation = "${musicLocation}/downloads";
-
-  # lidarr from its own nixos-unstable input, nixos-26.05 ships 3.1.0 without
-  # plugin support, unstable has >= 3.1.6 which supports plugins (tubifarry)
-  lidarrPkgs = inputs.nixpkgs-lidarr.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in {
   # pinned to match /nas/music group ownership on moria
   users.groups.music.gid = 2300;
@@ -109,7 +105,6 @@ in {
 
   services.lidarr = {
     enable = true;
-    package = lidarrPkgs.lidarr;
     group = "music";
     openFirewall = true; # web ui 8686, lan only (not forwarded on opnsense)
   };
