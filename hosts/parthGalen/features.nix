@@ -8,11 +8,19 @@
     ../common/features
   ];
 
-  features.wms.wm = "hyprland";
+  features.wms = {
+    wayland.hyprland = {
+      enable = true;
+      useWallpapers = true;
+    };
+  };
+
   features.wms.notifications.useDunst = true;
 
   features.cli.neovim.enable = true;
   features.cli.qmk.enable = true;
+
+  features.dev.claude-jailed.enable = true;
 
   features.gui.gaming.enable = true;
 }

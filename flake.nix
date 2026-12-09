@@ -47,13 +47,14 @@
       parthGalen = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs outputs unstable;
-          allowedHosts = [sshKeys.users.stranger.dorthonion];
+          allowedHosts = [sshKeys.users.stranger.dorthonion sshKeys.users.stranger.numenor];
           mainUser = "stranger";
         };
         modules = [
           ./hosts/parthGalen
           inputs.agenix.nixosModules.default
           inputs.i915-sriov-dkms.nixosModules.default
+          inputs.midscroll.nixosModules.default
 
           home-manager.nixosModules.home-manager
           {

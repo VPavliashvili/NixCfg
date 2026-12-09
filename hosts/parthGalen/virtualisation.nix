@@ -8,6 +8,7 @@
     ../common/modules/virtualisation/vfio
     ../common/modules/virtualisation/looking-glass
     ../common/modules/virtualisation/sriov
+    ../common/modules/virtualisation/vmshare
   ];
 
   virtualisation = {
@@ -35,5 +36,6 @@
         size = 64;
       };
     };
+    vmshare.enable = true;
   };
 }
