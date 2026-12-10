@@ -134,6 +134,14 @@
         autosnap = true;
         autoprune = true;
       };
+      knowledge = {
+        hourly = 24;
+        daily = 30;
+        monthly = 12;
+        yearly = 3;
+        autosnap = true;
+        autoprune = true;
+      };
     };
     datasets = {
       "nas/shares" = {
@@ -142,6 +150,7 @@
       };
       "nas/immich" = {useTemplate = ["photos"];};
       "nas/music" = {useTemplate = ["music"];};
+      "nas/knowledge" = {useTemplate = ["knowledge"];};
     };
   };
   # zfs stuff end
@@ -157,6 +166,15 @@
   users.users.immich = {
     uid = 2283;
     group = "immich";
+    isSystemUser = true;
+  };
+
+  # owner of nas/knowledge; syncthing itself runs on rivendell,
+  # nixos pins the syncthing uid/gid (237) the same on every host
+  users.groups.syncthing.gid = config.ids.gids.syncthing;
+  users.users.syncthing = {
+    uid = config.ids.uids.syncthing;
+    group = "syncthing";
     isSystemUser = true;
   };
 
@@ -189,6 +207,8 @@
     "d /nas/music/downloads                2775 root music -"
     "d /nas/music/downloads/complete       2775 root music -"
     "d /nas/music/downloads/incomplete     2775 root music -"
+
+    "d /nas/knowledge 0700 syncthing syncthing -"
   ];
 
   # share media subdir for rivendell and its arr stack
@@ -201,6 +221,7 @@
       /nas/shares/media 192.168.1.240(rw,sync,no_subtree_check)
       /nas/immich       192.168.1.240(rw,sync,no_subtree_check)
       /nas/music        192.168.1.240(rw,sync,no_subtree_check)
+      /nas/knowledge    192.168.1.240(rw,sync,no_subtree_check)
     '';
   };
 

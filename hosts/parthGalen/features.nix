@@ -20,7 +20,7 @@
   features.cli.neovim.enable = true;
   features.cli.qmk.enable = true;
 
-  features.dev.claude-jailed.enable = true;
-
   features.gui.gaming.enable = true;
+
+  features.ai.claude.enable = true;
 }

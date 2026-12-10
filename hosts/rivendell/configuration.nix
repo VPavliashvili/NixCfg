@@ -16,6 +16,7 @@
     ../common/modules/auth
     ../common/modules/immich
     ../common/modules/music
+    ../common/modules/syncthing
   ];
 
   # Bootloader.
@@ -123,6 +124,8 @@
       "x-systemd.mount-timeout=10s" # if moria is down, fail fast instead of hanging apps
     ];
   };
+
+  modules.syncthing.role = "hub";
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

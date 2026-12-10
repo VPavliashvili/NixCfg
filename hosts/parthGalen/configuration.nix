@@ -11,6 +11,7 @@
       ./containerisation.nix
       ./features.nix
       ./work.nix
+      ../common/modules/syncthing
     ];
 
   # Bootloader.
@@ -162,6 +163,7 @@
     dconf.enable = true;
   };
 
+  modules.syncthing.role = "client";
  
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

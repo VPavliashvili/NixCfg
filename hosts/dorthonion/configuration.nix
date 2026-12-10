@@ -12,6 +12,7 @@
       ./features.nix
       ./work.nix
       ../common/modules/networking
+      ../common/modules/syncthing
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -175,6 +176,8 @@
   users.users.${mainUser} = {
     openssh.authorizedKeys.keys = allowedHosts;
   };
+
+  modules.syncthing.role = "client";
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you

@@ -7,7 +7,7 @@
   inputs,
   ...
 }: let
-  cfg = config.features.dev.claude-jailed;
+  cfg = config.features.ai.claude;
 
   claudePkgs = import inputs.nixpkgs {
     system = pkgs.stdenv.hostPlatform.system;
@@ -133,7 +133,7 @@
   '';
 
   claude-jailed = pkgs.writeShellApplication {
-    name = "claude";
+    name = "claude-jail";
     runtimeInputs = [pkgs.bubblewrap pkgs.git pkgs.coreutils pkgs.socat];
     text = ''
       # inside a git repo: expose the repo; anywhere else: expose nothing, start in ~/.claude
@@ -146,7 +146,7 @@
         esac
       fi
 
-      mkdir -p "$HOME/.claude/mnt" "$HOME/.cache/nix"
+      mkdir -p "$HOME/.claude/mnt" "$HOME/.cache/nix" "$HOME/knowledge"
 
       project_args=()
       if [ -n "$project" ]; then
@@ -189,6 +189,7 @@
         --dir "''${TMPDIR:-/tmp}" \
         --tmpfs "$HOME" \
         --bind "$HOME/.claude" "$HOME/.claude" \
+        --bind "$HOME/knowledge" "$HOME/knowledge" \
         --ro-bind "$HOME/.claude/mnt" "$HOME/.claude/mnt" \
         --bind "$HOME/.cache/nix" "$HOME/.cache/nix" \
         --ro-bind-try "$HOME/.gitconfig" "$HOME/.gitconfig" \
@@ -204,10 +205,9 @@
     '';
   };
 in {
-  options.features.dev.claude-jailed.enable =
-    lib.mkEnableOption "Claude Code CLI confined in a bubblewrap jail";
-
-  config = lib.mkIf cfg.enable {
-    environment.systemPackages = [claude-jailed claudemnt claudeumnt];
+  config = lib.mkIf (cfg.enable && cfg.jailed) {
+    # not on PATH: started only through the launcher
+    features.ai.claude.backend = claude-jailed;
+    environment.systemPackages = [claudemnt claudeumnt];
   };
 }
