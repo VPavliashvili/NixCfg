@@ -9,6 +9,7 @@
     ./hardware-configuration.nix
     ./features.nix
     ./work.nix
+    ../common/modules/networking
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -17,9 +18,28 @@
   networking.hostName = "doriath";
   networking.networkmanager.enable = true;
 
-  # Keep commented while installing over the phone; enable when doriath moves to the old PC's cable.
-  # networking.proxy.default = "http://192.168.137.1:8080";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,192.168.137.0/24,192.168.1.0/24,10.0.0.0/24";
+  networking.proxy.default = "http://192.168.137.1:8080";
+  networking.proxy.noProxy = "127.0.0.1,localhost,192.168.137.0/24,192.168.1.0/24,10.0.0.0/24";
+
+  modules.networking.tunnel.role = "client";
+  modules.networking.tunnel.httpProxy = "192.168.137.1:8080";
+
+  age.secrets.wg-private.file = ../../secrets/wg-doriath-private.age;
+
+  networking.wg-quick.interfaces.wg0 = {
+    address = ["10.0.0.5/24"]; # peer defined in opnsense wireguard peers
+    privateKeyFile = config.age.secrets.wg-private.path;
+    autostart = true;
+    mtu = 1280; # wireguard inside tcp/tls: leave room for the extra headers
+    peers = [
+      {
+        publicKey = "QQ3LpJXa3C0FhAIit1BH0vtfRs4QKJVzNQ+cQ9oCOHk=";
+        allowedIPs = ["192.168.1.0/24" "10.0.0.0/24"];
+        endpoint = "127.0.0.1:${toString config.modules.networking.tunnel.localPort}"; # local wstunnel client
+        persistentKeepalive = 25;
+      }
+    ];
+  };
 
   time.timeZone = "Asia/Tbilisi";
   i18n.defaultLocale = "en_US.UTF-8";
