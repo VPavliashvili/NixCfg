@@ -9,5 +9,6 @@
   imports = [
     ../networking/caddy.nix
     ../networking/testing.nix
+    ../networking/tunnel.nix
   ];
 }

@@ -31,6 +31,7 @@
   # my custom option
   modules.networking.testingTools = true;
   modules.networking.enableCaddy = true;
+  modules.networking.tunnel.role = "server";
   modules.auth.enableLldap = true;
   modules.auth.enableAuthelia = true;
 

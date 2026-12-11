@@ -5,6 +5,7 @@
     parthgalen = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP8+oqruLUHAXG/AYTpIN6XkcwAw6YQIRGLixdIZ30/w root@parthGalen";
     moria = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIQlX/vyRZ2VFB7YhE+33F2AUfTGd/E5jl6C49Pei5h1 root@moria";
     numenor = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJSXrXXDzr859vF0tbLKLdtmjVn/4PSqtWcBRLqBmK8q root@numenor";
+    doriath = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA4tl+ug5HtxxDvHqvGCEdA8EAW4O0/mluRFDHam5gXI root@doriath";
   };
 
   users = {

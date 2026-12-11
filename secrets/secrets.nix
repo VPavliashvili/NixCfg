@@ -13,6 +13,9 @@ in {
   "wg-dorthonion-private.age".publicKeys = [keys.hosts.dorthonion];
   "wg-parthgalen-private.age".publicKeys = [keys.hosts.parthgalen];
   "wg-numenor-private.age".publicKeys = [keys.hosts.numenor];
+  "wg-doriath-private.age".publicKeys = [keys.hosts.doriath];
+
+  "wstunnel-env.age".publicKeys = [keys.hosts.rivendell keys.hosts.doriath];
 
   "lldap-jwt.age".publicKeys = [keys.hosts.rivendell];
   "lldap-admin-pass.age".publicKeys = [keys.hosts.rivendell];
