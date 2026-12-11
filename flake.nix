@@ -144,10 +144,14 @@
       doriath = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit inputs outputs unstable;
+          allowedHosts = [sshKeys.users.stranger.parthGalen sshKeys.users.stranger.dorthonion sshKeys.users.stranger.numenor];
           mainUser = "vpavliashvili";
         };
         modules = [
           ./hosts/doriath
+          inputs.agenix.nixosModules.default
+          inputs.i915-sriov-dkms.nixosModules.default
+          inputs.midscroll.nixosModules.default
 
           home-manager.nixosModules.home-manager
           {
@@ -157,7 +161,11 @@
             home-manager.extraSpecialArgs = {
               inherit inputs;
               outputs = outputs;
-              sshpub = "tbd";
+              sshpub =
+                /*
+                sshKeys.users.vpavliashvili.doriath
+                */
+                "tbd";
             };
           }
         ];

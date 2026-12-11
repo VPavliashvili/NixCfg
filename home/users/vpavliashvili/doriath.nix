@@ -1,17 +1,25 @@
-{ lib, config, pkgs, unstable, ... }: 
-{ 
-  imports = [ 
+{
+  lib,
+  config,
+  pkgs,
+  unstable,
+  ...
+}: {
+  imports = [
     ../../features/cli
     ../../features/gui
     ../../features/misc
     ../../features/wms/wayland
     ./home.nix
-  ]; 
+  ];
 
   features = {
     cli = {
       oh-my-posh.enable = true;
-      bash.enable = true;
+      bash = {
+        enable = true;
+        fzf.enable = true;
+      };
       zellij.enable = true;
       git = {
         name = "Vakhtang Pavliashvili";
@@ -34,6 +42,8 @@
 
   gtk = {
     enable = true;
+
+    gtk4.theme = config.gtk.theme;
 
     theme = {
       package = pkgs.flat-remix-gtk;
