@@ -29,12 +29,31 @@
     ipv4 = {
       method = "manual";
       address1 = "192.168.137.50/24";
+      route1 = "10.0.0.0/8,192.168.137.1";
+      route2 = "172.16.0.0/12,192.168.137.1";
+      route3 = "192.168.0.0/16,192.168.137.1";
+      dns = "192.168.56.2;";
+      dns-search = "lb.ge;";
+      never-default = true;
     };
     ipv6.method = "ignore";
   };
 
   networking.proxy.default = "http://192.168.137.1:8080";
-  networking.proxy.noProxy = "127.0.0.1,localhost,192.168.137.0/24,192.168.1.0/24,10.0.0.0/24";
+  networking.proxy.noProxy = "127.0.0.1,localhost,.lb.ge,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16";
+
+  networking.timeServers = ["192.168.56.3"];
+
+  security.krb5 = {
+    enable = true;
+    settings.libdefaults = {
+      default_realm = "LB.GE";
+      dns_lookup_kdc = true;
+      rdns = false;
+    };
+  };
+  # krb5 only for kinit/tickets; don't let it into PAM (sshd/login/sudo password checks)
+  security.pam.krb5.enable = false;
 
   modules.networking.tunnel.role = "client";
   modules.networking.tunnel.httpProxy = "192.168.137.1:8080";
@@ -102,6 +121,7 @@
     pkgs.unzip
     pkgs.usbutils
     pkgs.util-linux
+    pkgs.waypipe
     pkgs.wget
   ];
 

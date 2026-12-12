@@ -12,5 +12,7 @@
 
   features.wms.notifications.useDunst = true;
 
+  features.dev.database.dbms.dbeaver.enable = true;
+
   features.cli.neovim.enable = true;
 }
