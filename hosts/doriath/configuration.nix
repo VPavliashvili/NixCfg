@@ -17,6 +17,21 @@
 
   networking.hostName = "doriath";
   networking.networkmanager.enable = true;
+  networking.networkmanager.ensureProfiles.profiles.office = {
+    connection = {
+      id = "office";
+      uuid = "5d1c0f7e-2b8a-4c3e-9f61-0a7d3b2e8c41";
+      type = "ethernet";
+      interface-name = "enp1s0";
+      autoconnect = true;
+      autoconnect-priority = 10;
+    };
+    ipv4 = {
+      method = "manual";
+      address1 = "192.168.137.50/24";
+    };
+    ipv6.method = "ignore";
+  };
 
   networking.proxy.default = "http://192.168.137.1:8080";
   networking.proxy.noProxy = "127.0.0.1,localhost,192.168.137.0/24,192.168.1.0/24,10.0.0.0/24";
