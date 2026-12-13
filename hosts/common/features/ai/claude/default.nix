@@ -1,9 +1,16 @@
 {
   lib,
   config,
+  pkgs,
+  inputs,
   ...
 }: let
   cfg = config.features.ai.claude;
+
+  claudePkgs = import inputs.nixpkgs {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfreePredicate = p: lib.getName p == "claude-code";
+  };
 in {
   imports = [
     ./launcher.nix
@@ -25,12 +32,9 @@ in {
     };
   };
 
-  config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.jailed;
-        message = "features.ai.claude: jailed = false is not implemented yet";
-      }
-    ];
+  # unjailed, the launcher execs claude-code directly,
+  # with the same knowledge links and per-repo project names as the jailed hosts
+  config = lib.mkIf (cfg.enable && !cfg.jailed) {
+    features.ai.claude.backend = claudePkgs.claude-code;
   };
 }

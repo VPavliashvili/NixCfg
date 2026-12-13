@@ -14,6 +14,7 @@ in {
     ./features.nix
     ./work.nix
     ../common/modules/networking
+    ../common/modules/syncthing
   ];
 
   boot.loader.systemd-boot.enable = true;
@@ -61,6 +62,8 @@ in {
   };
   # krb5 only for kinit/tickets; don't let it into PAM (sshd/login/sudo password checks)
   security.pam.krb5.enable = false;
+
+  modules.syncthing.role = "client";
 
   modules.networking.tunnel.role = "client";
   modules.networking.tunnel.httpProxy = "192.168.137.1:8080";
