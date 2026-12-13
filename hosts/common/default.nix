@@ -48,7 +48,7 @@
     };
     optimise.automatic = true;
     registry = (lib.mapAttrs (_: flake: { inherit flake; }))
-      ((lib.filterAttrs (_: lib.isType "flake")) inputs);
+      ((lib.filterAttrs (n: v: n != "private" && lib.isType "flake" v)) inputs);
     nixPath = [ "/etc/nix/path" ];
   };
 }

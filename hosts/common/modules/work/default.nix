@@ -10,6 +10,7 @@ with lib; let
 in {
   imports = [
     ./vpn.nix
+    ./ca.nix
   ];
 
   options.modules.work = {
