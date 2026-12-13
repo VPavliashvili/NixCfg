@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   mainUser,
   allowedHosts,
@@ -82,7 +83,14 @@
   services.openssh.settings = {
     PasswordAuthentication = false;
     PermitRootLogin = "no";
+    KbdInteractiveAuthentication = false; # PAM unix auth is on below: keep kbd-interactive closed everywhere
   };
+  # emergency ssh path from old pc to doriath
+  services.openssh.extraConfig = ''
+    Match Address 192.168.137.1
+      PasswordAuthentication yes
+  '';
+  security.pam.services.sshd.unixAuth = lib.mkForce true; # sshd module sets it from the global PasswordAuthentication
   networking.firewall.allowedTCPPorts = [22];
 
   users.users.${mainUser}.openssh.authorizedKeys.keys = allowedHosts;
