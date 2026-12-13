@@ -2,10 +2,10 @@ let
   keys = import ../keys.nix;
 
   hostkeys = builtins.attrValues keys.hosts;
+  workFromHomeHosts = [keys.hosts.dorthonion keys.hosts.parthgalen keys.hosts.numenor];
 in {
-  "liberty-password.age".publicKeys = hostkeys;
-  "liberty-cert-pwd.age".publicKeys = hostkeys;
-  "liberty-cert-pfx.age".publicKeys = hostkeys;
+  "liberty-cert-pwd.age".publicKeys = workFromHomeHosts;
+  "liberty-cert-pfx.age".publicKeys = workFromHomeHosts;
 
   "duckdns-token.age".publicKeys = hostkeys;
   "cloudflare-token.age".publicKeys = hostkeys;

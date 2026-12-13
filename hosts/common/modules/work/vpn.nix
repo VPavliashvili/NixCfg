@@ -15,11 +15,7 @@ in {
   };
 
   config = mkIf cfg.vpn.enable {
-    age.secrets.liberty-password = {
-      file = ../../../../secrets/liberty-password.age;
-      owner = mainUser;
-      mode = "0400";
-    };
+    # openconnect reads the pfx directly (-c), no extraction or system trust needed
     age.secrets.liberty-cert-pwd = {
       file = ../../../../secrets/liberty-cert-pwd.age;
       owner = mainUser;
@@ -28,61 +24,23 @@ in {
     age.secrets.liberty-cert-pfx = {
       file = ../../../../secrets/liberty-cert-pfx.age;
       owner = mainUser;
-      mode = "0444";
+      mode = "0400";
     };
 
-    system.activationScripts.extractCerts = {
-      text = ''
-        cert_pwd=$(cat ${config.age.secrets.liberty-cert-pwd.path})
-        pfx_path="${config.age.secrets.liberty-cert-pfx.path}"
-
-        mkdir -p /run/certs
-
-        # extract pem
-        ${pkgs.openssl}/bin/openssl pkcs12 \
-          -in "$pfx_path" \
-          -nocerts \
-          -out /run/certs/liberty-cert.pem \
-          -nodes \
-          -passin pass:$cert_pwd
-
-        # extract crt
-        ${pkgs.openssl}/bin/openssl pkcs12 \
-          -in "$pfx_path" \
-          -nokeys \
-          -out /run/certs/liberty-cert.crt \
-          -nodes \
-          -passin pass:$cert_pwd
-
-        chmod 644 /run/certs/*.pem /run/certs/*.crt
-      '';
-      deps = ["agenixInstall"];
-    };
-
-    security = {
-      polkit.enable = true;
-      pki = {
-        certificateFiles = [
-          "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
-        ];
-        certificates = [
-          "/run/certs/liberty-cert.pem"
-          "/run/certs/liberty-cert.crt"
-        ];
-      };
-    };
+    security.polkit.enable = true;
 
     environment.systemPackages = [
       pkgs.openssl
-      pkgs.p11-kit
       pkgs.openconnect
       pkgs.vpnc-scripts
       (pkgs.writeShellScriptBin "connectwork" ''
-        pwd=$(cat ${config.age.secrets.liberty-password.path})
+        # password rotates every 3 months, asked at runtime instead of being stored
+        read -rsp "bank password for v.pavliashvili: " pwd
+        echo
         cert_pwd=$(cat ${config.age.secrets.liberty-cert-pwd.path})
         pfx_path="${config.age.secrets.liberty-cert-pfx.path}"
 
-        # extractring --servercert
+        # extracting --servercert
         pin=$(echo "no" | openconnect \
           -s vpnc-script \
           -c $pfx_path \
@@ -91,7 +49,7 @@ in {
           --passwd-on-stdin \
           --key-password=$cert_pwd 2>&1 | grep -oP 'pin-sha256:\S+')
 
-        echo $pwd | openconnect \
+        echo "$pwd" | openconnect \
           -s vpnc-script \
           -c $pfx_path \
           https://vpn.lb.ge/dev \
