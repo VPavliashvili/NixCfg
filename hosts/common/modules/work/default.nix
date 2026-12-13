@@ -11,6 +11,7 @@ in {
   imports = [
     ./vpn.nix
     ./ca.nix
+    ./ntlm.nix
   ];
 
   options.modules.work = {

@@ -7,5 +7,6 @@
     addTeams = true;
     noroot = false;
     trustBankCA = true;
+    ntlm.enable = true;
   };
 }
