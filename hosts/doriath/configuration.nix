@@ -34,14 +34,14 @@
       route2 = "172.16.0.0/12,192.168.137.1";
       route3 = "192.168.0.0/16,192.168.137.1";
       dns = "192.168.56.2;";
-      dns-search = "lb.ge;";
+      dns-search = "~lb.ge;"; # routing-only: just lb.ge queries go to the bank DNS
       never-default = true;
     };
     ipv6.method = "ignore";
   };
 
-  networking.proxy.default = "http://192.168.137.1:8080";
-  networking.proxy.noProxy = "127.0.0.1,localhost,.lb.ge,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16";
+  services.resolved.enable = true;
+  networking.nameservers = ["1.1.1.1" "1.0.0.1"]; # reached through the tunnel
 
   networking.timeServers = ["192.168.56.3"];
 
@@ -66,10 +66,11 @@
     privateKeyFile = config.age.secrets.wg-private.path;
     autostart = true;
     mtu = 1280; # wireguard inside tcp/tls: leave room for the extra headers
+    table = "main"; # plain default route via wg0, no fwmark policy routing
     peers = [
       {
         publicKey = "QQ3LpJXa3C0FhAIit1BH0vtfRs4QKJVzNQ+cQ9oCOHk=";
-        allowedIPs = ["192.168.1.0/24" "10.0.0.0/24"];
+        allowedIPs = ["0.0.0.0/0" "192.168.1.0/24"];
         endpoint = "127.0.0.1:${toString config.modules.networking.tunnel.localPort}"; # local wstunnel client
         persistentKeepalive = 25;
       }
