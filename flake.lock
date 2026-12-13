@@ -191,17 +191,17 @@
     "private": {
       "flake": false,
       "locked": {
-        "lastModified": 1797183347,
-        "narHash": "sha256-lWktaoHGtUv8iQbv4jDMNlcPmF7yciuTjNP3EBssfsg=",
+        "lastModified": 1797190051,
+        "narHash": "sha256-oBEPEayKNkcq8CJdRu+BY5KZW6XZNpIqannUme/mXTs=",
         "ref": "refs/heads/master",
-        "rev": "2238133ac2eead544e9c2cac08aa47f48bec251a",
-        "revCount": 1,
+        "rev": "6e0e1e3fc272751a2e247896d78ca9722579d33b",
+        "revCount": 2,
         "type": "git",
-        "url": "ssh://git@codeberg.org/vpavliashvili/Secrets"
+        "url": "ssh://git@codeberg.org/vpavliashvili/flakesecrets"
       },
       "original": {
         "type": "git",
-        "url": "ssh://git@codeberg.org/vpavliashvili/Secrets"
+        "url": "ssh://git@codeberg.org/vpavliashvili/flakesecrets"
       }
     },
     "root": {

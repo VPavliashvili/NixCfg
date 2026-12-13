@@ -1,11 +1,14 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   mainUser,
   allowedHosts,
   ...
-}: {
+}: let
+  bank = import "${inputs.private}/bank/bank.nix";
+in {
   imports = [
     ./hardware-configuration.nix
     ./features.nix
@@ -33,8 +36,8 @@
       route1 = "10.0.0.0/8,192.168.137.1";
       route2 = "172.16.0.0/12,192.168.137.1";
       route3 = "192.168.0.0/16,192.168.137.1";
-      dns = "192.168.56.2;";
-      dns-search = "~lb.ge;"; # routing-only: just lb.ge queries go to the bank DNS
+      dns = "${bank.dns};";
+      dns-search = "~${bank.searchDomain};"; # routing-only: just bank-domain queries go to the bank DNS
       never-default = true;
     };
     ipv6.method = "ignore";
@@ -43,12 +46,12 @@
   services.resolved.enable = true;
   networking.nameservers = ["1.1.1.1" "1.0.0.1"]; # reached through the tunnel
 
-  networking.timeServers = ["192.168.56.3"];
+  networking.timeServers = [bank.ntp];
 
   security.krb5 = {
     enable = true;
     settings.libdefaults = {
-      default_realm = "LB.GE";
+      default_realm = bank.realm;
       dns_lookup_kdc = true;
       rdns = false;
     };

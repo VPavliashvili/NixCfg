@@ -3,8 +3,11 @@
   config,
   pkgs,
   unstable,
+  inputs,
   ...
-}: {
+}: let
+  bank = import "${inputs.private}/bank/bank.nix";
+in {
   imports = [
     ../../features/cli
     ../../features/gui
@@ -23,7 +26,7 @@
       zellij.enable = true;
       git = {
         name = "Vakhtang Pavliashvili";
-        email = "v.pavliashvili@lb.ge";
+        email = bank.email;
         useSshSign = false;
       };
     };
@@ -31,6 +34,9 @@
       fonts.enable = true;
     };
   };
+
+  # tfs: windows auth (negotiate/ntlm via bank-login), no stored password
+  programs.git.settings.http.${bank.tfsUrl}.emptyAuth = true;
 
   home.pointerCursor = {
     enable = true;

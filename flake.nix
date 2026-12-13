@@ -15,7 +15,7 @@
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     agenix.url = "github:ryantm/agenix";
     private = {
-      url = "git+ssh://git@codeberg.org/vpavliashvili/Secrets";
+      url = "git+ssh://git@codeberg.org/vpavliashvili/flakesecrets";
       flake = false;
     };
     home-manager = {

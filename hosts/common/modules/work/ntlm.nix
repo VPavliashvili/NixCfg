@@ -2,13 +2,13 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }:
 with lib; let
   cfg = config.modules.work.ntlm;
-  user = "v.pavliashvili";
-  domain = "LB";
-  realm = "LB.GE";
+  # bank details live in the private flake input
+  inherit (import "${inputs.private}/bank/bank.nix") user domain realm;
 in {
   options.modules.work.ntlm = {
     enable = mkEnableOption "windows auth (Integrated Security) via gss-ntlmssp + bank-login";
