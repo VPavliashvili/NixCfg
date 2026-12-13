@@ -37,13 +37,16 @@ in {
       route2 = "172.16.0.0/12,192.168.137.1";
       route3 = "192.168.0.0/16,192.168.137.1";
       dns = "${bank.dns};";
-      dns-search = "~${bank.searchDomain};"; # routing-only: just bank-domain queries go to the bank DNS
+      dns-search = "${bank.searchDomain};"; # this make short bank names work, like on windows
+
       never-default = true;
     };
     ipv6.method = "ignore";
   };
 
   services.resolved.enable = true;
+  # NM marks enp1s0 as a DNS default route; global ~. keeps every non-bank lookup on the global servers (tunnel)
+  services.resolved.domains = ["~."];
   networking.nameservers = ["1.1.1.1" "1.0.0.1"]; # reached through the tunnel
 
   networking.timeServers = [bank.ntp];
