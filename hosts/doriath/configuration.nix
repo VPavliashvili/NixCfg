@@ -11,6 +11,7 @@
 in {
   imports = [
     ./hardware-configuration.nix
+    ./virtualisation.nix
     ./features.nix
     ./work.nix
     ../common/modules/networking
@@ -85,6 +86,7 @@ in {
       }
     ];
   };
+  networking.hosts."192.168.122.253" = ["devmachine"];
 
   time.timeZone = "Asia/Tbilisi";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -102,6 +104,9 @@ in {
   '';
   security.pam.services.sshd.unixAuth = lib.mkForce true; # sshd module sets it from the global PasswordAuthentication
   networking.firewall.allowedTCPPorts = [22];
+
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
 
   users.users.${mainUser}.openssh.authorizedKeys.keys = allowedHosts;
 

@@ -59,6 +59,7 @@ in {
           "force group" = "users";
           "create mask" = "0644";
           "directory mask" = "0755";
+          "acl allow execute always" = "yes";
           "guest ok" = "yes";
           "guest only" = "yes";
         };
